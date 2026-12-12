@@ -1,0 +1,246 @@
+﻿<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create and Convert Images to Line Halftone Artwork.">
+  <title>Lineform Studio</title>
+  <link rel="icon" href="img/lineform.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/theme.css">
+  <script defer src="js/sample.js"></script>
+  <script defer src="js/halftone.js"></script>
+  <script defer src="js/studio.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-4-4 4 4 4-4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5m-5-5h11a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m16 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 15.3A8.9 8.9 0 0 1 8.7 3.5 9 9 0 1 0 20.5 15.3Z"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M15 5v14"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-4 3 2 4-5 6 7"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.6L4 15a1.7 1.7 0 0 1 2.7-2l2 2"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v4m11-5h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m6 0h4a1 1 0 0 0 1-1v-4"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6m-2-12v6h6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="m14 3 7 7m-5-5-3 5 1 4-2 2-4-4-2 2-1-1 2-2-2-2 2-2 4 1 5-3M9 15l-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v1"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14m3-11h3m-3 4h3m-3 4h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <a class="brand" href="./index.html" aria-label="Lineform Studio home">
+      <img src="img/lineform.svg" width="36" height="36" alt="">
+      <span>Lineform <span class="brand-sub">Studio</span></span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="btn button-neutral" id="openImage" aria-label="Open image">
+        <svg class="icon"><use href="#i-upload"></use></svg><span>Open image</span>
+      </button>
+      <div class="history-actions" role="group" aria-label="Edit history">
+        <button type="button" class="btn icon-button" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg class="icon"><use href="#i-undo"></use></svg></button>
+        <button type="button" class="btn icon-button" id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><svg class="icon"><use href="#i-redo"></use></svg></button>
+      </div>
+      <button type="button" class="btn icon-button" id="theme" aria-label="Switch to light theme" title="Switch to light theme"><svg class="icon"><use href="#i-sun"></use></svg></button>
+      <button type="button" class="btn button-neutral settings-trigger active" id="settingsToggle" aria-controls="settingsDrawer" aria-expanded="true" aria-label="Settings" title="Toggle settings"><svg class="icon"><use href="#i-panel"></use></svg><span>Settings</span></button>
+      <button type="button" class="btn button-accent" id="showExport" aria-label="Export image"><svg class="icon"><use href="#i-download"></use></svg><span>Export image</span></button>
+    </div>
+    <input type="file" id="imageInput" accept="image/*" hidden>
+  </header>
+
+  <main id="layout" class="studio-layout drawer-visible">
+    <section class="workbench" aria-label="Image workspace">
+      <div class="work-toolbar">
+        <div class="source-meta"><svg class="icon"><use href="#i-image"></use></svg><div><span id="sourceName">Studio sample</span><small id="sourceSize"></small></div></div>
+        <div class="view-actions">
+          <div class="segmented view-switcher" aria-label="Preview mode" role="group">
+          <button type="button" data-view="original">Original</button>
+          <button type="button" data-view="halftone" class="selected" aria-pressed="true">Halftone</button>
+          <button type="button" data-view="split"><svg class="icon"><use href="#i-split"></use></svg><span>Split</span></button>
+          </div>
+          <button type="button" class="btn button-neutral" id="showPreview" disabled><svg class="icon"><use href="#i-fit"></use></svg>Preview Image</button>
+        </div>
+      </div>
+      <div class="stage" id="stage" tabindex="0" aria-label="Preview canvas. Scroll to zoom. Hold Space and drag to pan.">
+        <div class="stage-tools" role="group" aria-label="Canvas tools">
+          <button type="button" class="btn icon-button selected" data-tool="hand" title="Pan view" aria-label="Pan view" aria-pressed="true"><svg class="icon"><use href="#i-hand"></use></svg></button>
+          <button type="button" class="btn icon-button" data-tool="image" title="Move or resize image" aria-label="Move or resize image"><svg class="icon"><use href="#i-image"></use></svg></button>
+          <button type="button" class="btn icon-button" data-tool="canvas" title="Resize canvas" aria-label="Resize canvas"><svg class="icon"><use href="#i-frame"></use></svg></button>
+        </div>
+        <div id="dropZone" class="drop-overlay" hidden><svg class="icon"><use href="#i-upload"></use></svg><strong>Drop image to open</strong></div>
+        <div class="stage-hint" id="stageHint" hidden></div>
+        <div id="artboard" class="artboard" data-mode="halftone" hidden>
+          <div class="artwork clip-checker">
+            <canvas id="preview" aria-label="Halftone preview"></canvas>
+            <canvas id="blended" aria-label="Blended artwork"></canvas>
+            <canvas id="original" aria-label="Original image"></canvas>
+            <input type="range" id="splitPosition" class="split-position" min="0" max="100" value="50" aria-label="Original and halftone split position" hidden>
+            <div class="compare-line" id="compareLine" aria-hidden="true" hidden><span>‹ ›</span></div>
+          </div>
+        </div>
+        <div id="bounds" class="selection-bounds" aria-label="Resize handles" hidden></div>
+        <div id="emptyStage" class="empty-stage"><button type="button" id="openEmpty" class="btn button-neutral"><svg class="icon"><use href="#i-upload"></use></svg> Open an image</button><p>Or drop an image here</p></div>
+      </div>
+      <footer class="work-footer">
+        <div class="work-feedback">
+          <div id="status" class="work-status" role="status"><span class="status-dot"></span><span id="statusText">Ready</span></div>
+          <div id="renderActivity" class="render-activity" hidden>
+            <span id="renderLabel" role="status">Rendering…</span>
+            <progress id="renderProgress" max="100" value="0" aria-label="Preview render progress"></progress>
+          </div>
+        </div>
+        <div class="zoom-tools" aria-label="Zoom controls">
+          <button type="button" class="btn icon-button" id="fit" title="Fit to view (0)" aria-label="Fit to view"><svg class="icon"><use href="#i-fit"></use></svg></button>
+          <span class="tool-divider"></span>
+          <button type="button" class="btn icon-button" id="zoomOut" aria-label="Zoom out"><svg class="icon"><use href="#i-minus"></use></svg></button>
+          <input type="range" class="form-range" id="zoomRange" min="1" max="400" step="0.5" aria-label="Zoom">
+          <button type="button" class="btn icon-button" id="zoomIn" aria-label="Zoom in"><svg class="icon"><use href="#i-plus"></use></svg></button>
+          <input type="text" inputmode="decimal" id="zoomValue" class="zoom-value" value="100%" aria-label="Zoom percentage" title="Double-click to edit zoom" readonly>
+        </div>
+      </footer>
+    </section>
+
+    <aside id="settingsDrawer" class="offcanvas offcanvas-end show settings-drawer" aria-labelledby="settingsTitle" tabindex="-1">
+      <div class="offcanvas-header drawer-header">
+        <h1 id="settingsTitle">Settings</h1>
+        <div class="drawer-actions">
+          <button type="button" id="pinSettings" class="btn icon-button selected" aria-pressed="true" aria-label="Keep settings open" title="Keep settings open while editing"><svg class="icon"><use href="#i-pin"></use></svg></button>
+          <button type="button" id="closeSettings" class="btn icon-button" aria-label="Close settings" title="Close settings"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+      </div>
+      <div class="preset-section">
+        <div class="section-heading"><h2>Presets</h2><button type="button" id="reset" class="text-button" title="Reset adjustments to the selected preset"><svg class="icon"><use href="#i-reset"></use></svg>Reset</button></div>
+        <div id="presetList" class="preset-list" role="group" aria-label="Halftone presets"></div>
+      </div>
+
+      <div class="nav nav-tabs settings-tabs" id="settingsTabs" role="tablist" aria-label="Settings categories">
+        <button type="button" id="tab-pattern" role="tab" aria-selected="true" aria-controls="page-pattern" data-settings="pattern" class="nav-link active">Pattern</button>
+        <button type="button" id="tab-tone" role="tab" aria-selected="false" aria-controls="page-tone" data-settings="tone" class="nav-link" tabindex="-1">Tone</button>
+        <button type="button" id="tab-texture" role="tab" aria-selected="false" aria-controls="page-texture" data-settings="texture" class="nav-link" tabindex="-1">Texture</button>
+        <button type="button" id="tab-size" role="tab" aria-selected="false" aria-controls="page-size" data-settings="size" class="nav-link" tabindex="-1">Size</button>
+        <button type="button" id="tab-blend" role="tab" aria-selected="false" aria-controls="page-blend" data-settings="blend" class="nav-link" tabindex="-1">Blend</button>
+      </div>
+      <div class="offcanvas-body drawer-body">
+        <section id="page-pattern" role="tabpanel" aria-labelledby="tab-pattern">
+          <div class="control-group"><label class="control-label" for="direction">Line direction</label>
+            <select id="direction" class="form-select" data-setting="direction">
+              <option value="vertical">Vertical</option><option value="horizontal">Horizontal</option>
+              <option value="both">Both · crosshatch</option>
+            </select>
+          </div>
+          <div id="patternControls"></div>
+        </section>
+        <section id="page-tone" role="tabpanel" aria-labelledby="tab-tone" hidden>
+          <div id="toneControls"></div>
+          <div class="color-row"><label for="inkColor">Ink colour</label><input type="color" id="inkColor" data-setting="inkColor"></div>
+          <div class="color-row"><label for="paperColor">Paper colour</label><input type="color" id="paperColor" data-setting="paperColor"></div>
+          <div class="form-check form-switch switch-row"><input type="checkbox" class="form-check-input" id="transparent" data-setting="transparent"><label for="transparent" class="form-check-label">Transparent paper</label></div>
+          <div class="form-check form-switch switch-row"><input type="checkbox" class="form-check-input" id="invert" data-setting="invert"><label for="invert" class="form-check-label">Invert source tones</label></div>
+        </section>
+        <section id="page-texture" role="tabpanel" aria-labelledby="tab-texture" hidden><div id="textureControls"></div>
+          <div class="control-group"><label for="seed" class="control-label">Texture seed</label><div class="seed-row"><input type="number" id="seed" data-setting="seed" class="form-control" min="1" max="999999" value="42"><button id="shuffle" type="button" class="btn button-neutral">Shuffle</button></div></div>
+        </section>
+        <section id="page-size" role="tabpanel" aria-labelledby="tab-size" hidden>
+          <div class="control-group"><label for="scaleArtwork" class="control-label">Scale artwork</label>
+            <select id="scaleArtwork" class="form-select">
+              <option value="">Choose a long edge</option><option value="800">800 px</option><option value="1200">1200 px</option><option value="2400">2400 px</option><option value="4800">4800 px</option>
+            </select>
+            <p class="control-help">Resizes image and canvas together, keeping the line pattern in proportion.</p>
+          </div>
+          <div class="control-group geometry-group">
+            <div class="section-heading"><h2>Image size</h2><button type="button" class="btn icon-button selected" id="lockImage" aria-label="Lock image aspect ratio for size fields" aria-pressed="true" title="Lock aspect ratio"><svg class="icon"><use href="#i-lock"></use></svg></button></div>
+            <div class="dimensions">
+              <label>Width <span class="unit-field"><input type="number" id="imageWidth" data-geometry="imageWidth" class="form-control" min="1" max="8192"><span>px</span></span></label>
+              <label>Height <span class="unit-field"><input type="number" id="imageHeight" data-geometry="imageHeight" class="form-control" min="1" max="8192"><span>px</span></span></label>
+            </div>
+            <div class="dimensions positions">
+              <label>X offset <span class="unit-field"><input type="number" id="offsetX" data-geometry="offsetX" class="form-control" min="-8192" max="8192"><span>px</span></span></label>
+              <label>Y offset <span class="unit-field"><input type="number" id="offsetY" data-geometry="offsetY" class="form-control" min="-8192" max="8192"><span>px</span></span></label>
+            </div>
+            <button type="button" class="btn button-neutral wide" id="fitImage">Fit image to canvas</button>
+          </div>
+          <div class="control-group geometry-group">
+            <div class="section-heading"><h2>Canvas size</h2><button type="button" class="btn icon-button selected" id="lockCanvas" aria-label="Lock canvas aspect ratio for size fields" aria-pressed="true" title="Lock aspect ratio"><svg class="icon"><use href="#i-lock"></use></svg></button></div>
+            <div class="dimensions">
+              <label>Width <span class="unit-field"><input type="number" id="canvasWidth" data-geometry="canvasWidth" class="form-control" min="1" max="8192"><span>px</span></span></label>
+              <label>Height <span class="unit-field"><input type="number" id="canvasHeight" data-geometry="canvasHeight" class="form-control" min="1" max="8192"><span>px</span></span></label>
+            </div>
+            <button type="button" class="btn button-neutral wide" id="fitCanvas">Fit canvas to image</button>
+          </div>
+          <p class="control-help">Use the Image or Canvas tool to drag handles. Corners keep proportions. Hold Shift to resize freely.</p>
+        </section>
+        <section id="page-blend" role="tabpanel" aria-labelledby="tab-blend" hidden>
+          <div class="form-check form-switch switch-row">
+            <input type="checkbox" class="form-check-input" id="blendEnabled" data-setting="blendEnabled" aria-controls="blendOptions">
+            <label for="blendEnabled" class="form-check-label">Blend into artwork</label>
+          </div>
+          <p id="blendHelp" class="control-help">Blend the original and halftone together for export.</p>
+          <div id="blendOptions" hidden>
+            <div class="blend-selects control-group">
+              <label><span class="control-label">Original side</span><select id="blendSide" class="form-select" data-setting="blendSide">
+                <option value="left">Left</option><option value="right">Right</option>
+              </select></label>
+              <label><span class="control-label">Easing</span><select id="blendEase" class="form-select" data-setting="blendEase">
+                <option value="linear">Linear</option><option value="smooth">Ease in and out</option>
+                <option value="in">Ease in</option><option value="out">Ease out</option>
+              </select></label>
+            </div>
+            <div class="control-group">
+              <div class="control-top"><label for="blendWidth">Transition width</label><span class="blend-value" id="blendWidthValue">22%</span></div>
+              <input type="range" id="blendWidth" class="form-range" data-setting="blendWidth" min="0" max="100" aria-describedby="blendWidthHelp">
+              <p class="control-help" id="blendWidthHelp">Drag the divider to move the transition. Use 0% for a hard cut.</p>
+            </div>
+            <div class="control-group">
+              <div class="control-top"><label for="blendStroke">Stroke intensity</label><span class="blend-value" id="blendStrokeValue">0%</span></div>
+              <input type="range" id="blendStroke" class="form-range" data-setting="blendStroke" min="-100" max="100" value="0" aria-describedby="blendStrokeHelp">
+              <p class="control-help" id="blendStrokeHelp">Left lightens the ink. Right darkens it.</p>
+            </div>
+            <div class="form-check form-switch switch-row">
+              <input type="checkbox" class="form-check-input" id="blendSolidStrokes" data-setting="blendSolidStrokes" aria-describedby="blendSolidHelp">
+              <label for="blendSolidStrokes" class="form-check-label">Solid strokes</label>
+            </div>
+            <p class="control-help" id="blendSolidHelp">Keep strokes fully inked across the transition, with a sharp cutoff.</p>
+          </div>
+        </section>
+      </div>
+      <div class="drawer-footer"><span>Presets</span><div>
+        <button type="button" class="text-button" id="loadPreset">Import</button>
+        <button type="button" class="text-button" id="savePreset">Save</button>
+        <input type="file" id="presetInput" accept=".json,application/json" hidden>
+      </div></div>
+    </aside>
+  </main>
+
+  <dialog id="previewDialog" class="preview-dialog" aria-labelledby="previewTitle">
+    <div class="preview-heading">
+      <h2 id="previewTitle">Image preview</h2>
+      <button type="button" id="backToEditor" class="btn button-neutral" autofocus>Back to editing</button>
+    </div>
+    <div class="preview-fit"><canvas id="fullPreview" class="clip-checker" aria-label="Full artwork preview"></canvas></div>
+  </dialog>
+  <dialog id="exportDialog" class="export-dialog" aria-labelledby="exportTitle">
+    <form id="exportForm">
+      <div class="dialog-header"><div><h2 id="exportTitle">Export image</h2><p id="exportSize"></p></div><button type="button" class="btn icon-button" id="closeExport" aria-label="Close export"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <div class="dialog-content">
+        <label for="exportFormat" class="control-label">File format</label>
+        <select id="exportFormat" class="form-select"><option value="png">PNG · lossless</option><option value="jpg">JPEG · smaller file</option><option value="webp">WebP · compressed</option><option value="svg">SVG · scalable lines</option></select>
+        <div class="control-group"><div class="control-top"><label for="exportQuality">Quality</label><output id="qualityReadout" for="exportQuality">90%</output></div><input type="range" id="exportQuality" class="form-range" min="1" max="100" value="90"><p id="qualityNote" class="control-help"></p></div>
+        <div id="exportActivity" class="render-activity" hidden>
+          <span id="exportRenderLabel" role="status">Rendering…</span>
+          <progress id="exportProgress" max="100" value="0" aria-label="Export progress"></progress>
+        </div>
+        <p id="exportError" class="export-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-footer"><button type="button" class="btn button-neutral" id="cancelExport">Cancel</button><button type="submit" class="btn button-accent" id="download"><svg class="icon"><use href="#i-download"></use></svg><span>Download</span></button></div>
+    </form>
+  </dialog>
+  <noscript>Lineform Studio needs JavaScript to process images in your browser.</noscript>
+</body>
+</html>
